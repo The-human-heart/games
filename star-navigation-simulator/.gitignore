@@ -1,0 +1,12 @@
+node_modules/
+www/
+release/
+*.keystore
+*.jks
+*.p12
+*.p8
+*.mobileprovision
+*.pem
+.env*
+*.log
+.DS_Store

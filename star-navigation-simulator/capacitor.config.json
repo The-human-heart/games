@@ -1,0 +1,8 @@
+{
+  "appId": "app.starmapflight.trainer",
+  "appName": "StarMap",
+  "webDir": "www",
+  "backgroundColor": "#080e18",
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false }
+}

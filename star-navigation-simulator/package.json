@@ -1,0 +1,30 @@
+{
+  "name": "starmap-flight",
+  "productName": "StarMap",
+  "version": "1.0.0",
+  "description": "Offline celestial navigation trainer",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "desktop.cjs",
+  "scripts": {
+    "test": "node test.cjs",
+    "web": "node tools/web.cjs",
+    "desktop": "npm run web && electron .",
+    "personal": "electron . --personal",
+    "icons": "node tools/icons.cjs",
+    "steam": "npm run web && node tools/steam.cjs",
+    "sync": "npm run web && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/cli": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1",
+    "@electron/packager": "19.1.1",
+    "d3-celestial": "0.7.35",
+    "electron": "45.8.2",
+    "sharp": "0.34.5"
+  }
+}

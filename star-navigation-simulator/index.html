@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e18">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>StarMap · Тренажёр звёздной навигации</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong><svg viewBox="0 0 44 44"><ellipse cx="22" cy="22" rx="22" ry="9" transform="rotate(-38 22 22)" stroke="currentColor" fill="none" stroke-width="1.7"/><path fill="currentColor" d="M22 1 Q24 20 39 22 Q24 24 22 43 Q20 24 5 22 Q20 20 22 1"/><circle cx="34" cy="7" r="2.6" fill="white"/></svg>StarMap</strong>
+  <nav><button id="explore" class="active" data-icon="orbit">Обзор неба</button><button id="train" data-icon="target">Тренировка</button></nav>
+  <time>00:00:00</time>
+  <button id="play" class="primary"></button>
+  <button id="reset" data-icon="reset" title="Сбросить полёт"></button>
+  <button id="help" data-icon="help" title="Как управлять"></button>
+</header>
+<main>
+  <section id="mission" hidden>
+    <select id="exercise" aria-label="Упражнение"><option>Поиск созвездия</option><option>Возврат на курс</option><option disabled>Свой курс</option></select>
+    <span id="task"></span><button id="hint">Подсказка</button><button id="next">Новое задание</button>
+  </section>
+  <section id="layers">
+    <label class="finder"><i data-icon="search"></i><select id="find" aria-label="Перейти к созвездию"><option value="">Найти созвездие</option></select></label>
+    <button id="capture" data-icon="target" title="Запомнить ориентацию корабля и начать тренировку возврата">Свой курс</button>
+    <select id="limit" aria-label="Предельная звёздная величина" title="Чем выше предел, тем более слабые звёзды видны">
+      <option value="4">До 4ᵐ</option>
+      <option value="5">До 5ᵐ</option>
+      <option value="6">До 6ᵐ</option>
+      <option value="6.5" selected>До 6,5ᵐ</option>
+      <option value="7.4">До 7,4ᵐ</option>
+    </select>
+    <button id="markers" title="Отметить звёзды фигур созвездий">Метки</button>
+    <button id="lines" data-icon="lines">Линии</button>
+    <button id="labels" data-icon="tag">Названия</button>
+    <button id="grid" data-icon="grid">Сетка</button>
+    <button id="reticle">Прицел</button>
+    <button id="layout" data-icon="layout">3 вида</button>
+  </section>
+  <div id="windows"></div>
+  <section id="flight">
+    <div class="row"><h2 data-icon="controls">Управление полётом</h2>
+      <button id="position" title="Координаты корабля">Путь: 0 км</button>
+      <button id="stop" data-icon="stop">Обнулить скорости</button>
+    </div>
+    <div id="axes"></div>
+  </section>
+</main>
+<dialog id="info"><form method="dialog"><button aria-label="Закрыть">×</button></form><article></article></dialog>
+<script src="sky.js"></script>
+<script src="notices.js"></script>
+<script src="flight.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
