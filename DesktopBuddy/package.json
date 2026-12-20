@@ -1,0 +1,62 @@
+{
+  "name": "desktop-buddy",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "description": "A pixel pet and idle care game for your desktop",
+  "scripts": {
+    "pack:steam": "electron-builder --linux --win --x64 --dir --publish never && node steam/windows.mjs",
+    "steam:vdf": "node steam/build.cjs",
+    "art": "electron steam/art.cjs",
+    "start": "electron .",
+    "test": "electron smoke.cjs",
+    "preview": "python3 -m http.server 4174 --bind 127.0.0.1"
+  },
+  "build": {
+    "appId": "games.desktopbuddy.moti",
+    "productName": "Desktop Buddy",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "roam.cjs",
+      "index.html",
+      "art.js",
+      "app.js",
+      "adventures.js",
+      "style.css",
+      "icon.png"
+    ],
+    "extraFiles": [
+      {
+        "from": "node_modules/@fontsource/press-start-2p/LICENSE",
+        "to": "licenses/PressStart2P.txt"
+      },
+      {
+        "from": "node_modules/@fontsource-variable/rubik/LICENSE",
+        "to": "licenses/Rubik.txt"
+      },
+      {
+        "from": "node_modules/electron/LICENSE",
+        "to": "licenses/Electron.txt"
+      }
+    ],
+    "linux": {
+      "executableName": "desktop-buddy",
+      "category": "Game",
+      "icon": "icon.png"
+    },
+    "win": {
+      "executableName": "DesktopBuddy",
+      "signAndEditExecutable": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "resedit": "^3.1.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1"
+  }
+}

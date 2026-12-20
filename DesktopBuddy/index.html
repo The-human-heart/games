@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Desktop Buddy</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><i data-icon="paw"></i>Desktop Buddy
+    <button id="hub"><i data-icon="star"></i><span>Приключения</span></button>
+    <button id="sound" title="Звук"></button>
+    <button id="settings" title="Настройки">⚙</button>
+    <button class="native" id="min" title="Свернуть">−</button>
+    <button class="native" id="quit" title="Закрыть">×</button>
+  </header>
+  <section>
+    <canvas id="world" width="360" height="168"></canvas>
+    <button id="treasure" title="Открыть сундук" hidden><canvas width="18" height="15"></canvas></button>
+    <div id="profile"><b id="name"></b><small id="level"></small><div id="xp"><div></div></div></div>
+    <button id="coins" title="Магазин"><i data-icon="coin"></i><span></span> <strong>+</strong></button>
+    <button id="pet" title="Погладить"><output></output><canvas width="44" height="42"></canvas></button>
+    <button id="outside"><span>↗</span> На рабочий стол</button>
+  </section>
+  <footer>
+    <div id="stats"></div>
+    <nav>
+      <button id="feed"><i data-icon="fish"></i>Кормить</button>
+      <button id="play"><i data-icon="ball"></i>Играть</button>
+      <button id="sleep"><i data-icon="moon"></i><span>Уложить</span></button>
+      <button id="shop"><i data-icon="bag"></i>Магазин</button>
+      <button id="dress"><i data-icon="shirt"></i>Гардероб</button>
+    </nav>
+  </footer>
+  <dialog><button id="close" title="Закрыть">×</button><h2></h2><div id="content"></div></dialog>
+</main>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script src="adventures.js"></script>
+</html>

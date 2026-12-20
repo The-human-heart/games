@@ -1,0 +1,146 @@
+@import './node_modules/@fontsource/press-start-2p/400.css';
+@import './node_modules/@fontsource-variable/rubik/index.css';
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#30294c,#100f20 76%);color:#faf6ff;font:500 16px 'Rubik Variable',sans-serif;user-select:none}
+main{width:min(900px,100vw);background:#201e38;border:2px solid #514970;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px #050413a8}
+body.desktop{background:transparent}
+.desktop main{box-shadow:none}
+button,input{font:inherit;color:inherit;border:0;border-radius:9px;background:none}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:filter .15s,background-color .15s;-webkit-app-region:no-drag}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd377;outline-offset:-3px}
+button:hover:not(:disabled){filter:brightness(1.22)}
+button:active:not(:disabled){transform:translateY(2px)}
+button:disabled{cursor:default;opacity:.6}
+header{height:55px;padding:0 18px;display:flex;align-items:center;gap:12px;font:15px 'Press Start 2P',monospace;-webkit-app-region:drag}
+header button,#close{font:24px sans-serif;color:#c5bedf;width:34px;height:34px}
+header button:hover,#close:hover{background:#393451}
+#sound{margin-left:auto}
+#quit:hover{background:#a53859}
+.native{display:none}
+.desktop .native{display:flex}
+canvas{image-rendering:pixelated;display:block}
+i canvas{width:24px}
+section{position:relative;aspect-ratio:360/168;isolation:isolate}
+#world{position:absolute;width:100%;height:100%;z-index:-1}
+#profile,#coins,#outside{position:absolute;border:2px solid #ffffff2e;background:#1c1938dd;box-shadow:0 3px #12102970;border-radius:12px}
+#profile{top:5%;left:2.6%;padding:12px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 15px;min-width:158px}
+b{font-size:21px;max-width:11ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+small{font-size:13px;color:#dac6ff;background:#513b80;padding:3px 7px;border-radius:5px}
+#xp,.meter{background:#131229;height:8px;overflow:hidden;border-radius:4px;grid-column:1/-1}
+#xp div,.meter div{height:100%;background:#b699ff;transition:width .3s}
+#coins{top:5%;right:2.6%;height:44px;padding:0 12px;font:14px 'Press Start 2P';color:#ffe698}
+strong{font:500 19px 'Rubik Variable';color:white;background:#5d4c8c;width:22px;border-radius:5px}
+#outside{bottom:5%;right:2.6%;padding:9px 14px;font-size:14px;background:#342b55ed}
+#outside span{font:20px/1 monospace}
+#pet{position:absolute;width:22%;bottom:14%;left:39%;padding:0;display:block}
+#pet canvas{width:100%}
+output{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);border-radius:11px;padding:7px 12px;background:#fff4e1;color:#583354;white-space:nowrap;box-shadow:0 3px #462741;animation:bob 2.2s ease-in-out infinite}
+output::after{content:'';position:absolute;bottom:-7px;left:calc(50% - 7px);border:7px solid transparent;border-top-color:#fff4e1;border-bottom:0}
+output:only-child{display:none}
+output:not(:empty){font-weight:600}
+output.heart{color:#f45475;font-size:25px;line-height:1}
+@keyframes bob{50%{margin-bottom:5px}}
+footer{padding:22px 26px 25px;border-top:2px solid #50446d}
+#stats,nav{display:flex;gap:30px}
+#stats>div{flex:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;--bar:#ff7995}
+#stats>div:nth-child(2){--bar:#ffd26a}
+#stats>div:last-child{--bar:#70d7fb}
+#stats span{color:var(--bar);font-size:15px}
+#stats i canvas{width:19px}
+.meter{height:12px;position:relative}
+.meter div{background:var(--bar);box-shadow:inset 0 -3px #0002,inset 0 2px #fff3}
+.meter::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#211d39 0 10%)}
+nav{gap:12px;margin-top:22px}
+nav button,#content button{background:#393454;box-shadow:0 4px #121126,inset 0 2px #ffffff0e;border:2px solid #534b72;flex:1;flex-direction:column;height:84px;gap:8px;border-radius:12px}
+nav button:hover{background:#4b406e}
+nav i canvas{width:30px;filter:drop-shadow(0 3px #191531)}
+dialog{width:min(390px,94vw);background:#25213f;color:white;border:2px solid #685991;border-radius:16px;padding:24px}
+dialog::backdrop{background:#0f0b22aa}
+h2{margin:0 0 18px}
+#close{position:absolute;top:16px;right:14px}
+#content button{width:100%;flex-direction:row;margin-top:14px;padding:10px 16px;height:auto}
+#content span{margin-left:auto;color:#ffdc8c}
+#content canvas{width:52px}
+p{font-weight:400;color:#d5cee9;line-height:1.5;margin-bottom:0}
+input{display:block;margin:8px 0 20px;background:#17142c;padding:12px;width:100%}
+.away main,.away section{width:100%;height:100dvh;aspect-ratio:auto;box-shadow:none;border:0;background:none}
+.away header,.away footer,.away section>:not(#pet){display:none}
+.away #pet{width:140px;bottom:0;left:calc(50% - 70px)}
+.away output{bottom:100%;font-size:12px;padding:5px}
+.away:not(.desktop) #pet{animation:walk 18s linear infinite alternate}
+.away #pet:hover{animation-play-state:paused}
+@keyframes walk{from{left:0}to{left:calc(100% - 140px)}}
+#hub{margin-left:auto;width:auto;gap:8px;padding:0 12px;font:500 14px 'Rubik Variable';background:#393254;color:#eee6ff}
+#hub i canvas{width:16px}
+#hub.available{box-shadow:inset 0 0 0 2px #ffce54}
+#sound{margin-left:0}
+#treasure{position:absolute;left:26%;bottom:17%;padding:0;animation:bob 1.5s infinite;filter:drop-shadow(0 0 9px #ffc34a)}
+#treasure[hidden]{display:none}
+#treasure canvas{width:clamp(38px,6vw,62px)}
+.away #pet{cursor:grab;touch-action:none}
+.desktop.away #pet::before{content:'';position:fixed;inset:0}
+.away #pet:active{cursor:grabbing;transform:none}
+.away output{max-width:160px;white-space:normal;font-size:12px}
+.away output.heart{font-size:19px}
+.away #pet canvas{transform-origin:50% 65%;scale:calc(-1 * var(--face,-1)) 1}
+.away #pet[data-motion=walk] canvas{animation:stride .56s infinite}
+.away #pet[data-motion=run] canvas{animation:stride .28s infinite}
+.away #pet:is([data-motion=jump],[data-motion=climb]) canvas{animation:leap .92s ease-in-out both}
+.away #pet[data-motion=follow] canvas{animation:float .6s ease-in-out infinite alternate}
+.away #pet[data-motion=grab] canvas{animation:swing .38s ease-in-out infinite alternate}
+.away #pet[data-motion=perch] canvas{translate:0 -16px}
+.away #pet[data-motion=perch]::after{
+  content:'';position:absolute;left:22px;bottom:3px;width:96px;height:13px;
+  background:linear-gradient(#ffe797 24%,#ffbf53 24% 75%,#dc7f38 75%);
+  border:3px solid #48273e;border-radius:4px;box-shadow:-4px 4px #28173055;
+}
+.away #pet[data-motion=perch]::before{
+  background:linear-gradient(#ffda72,#e48c3a) 39px calc(100% - 20px)/30px 7px no-repeat;
+}
+@keyframes stride{
+  0%,100%{rotate:-4deg}
+  25%,75%{translate:0 -7px}
+  50%{rotate:4deg}
+}
+@keyframes leap{
+  0%{transform:scale(1.1,.84)}
+  40%{transform:scale(.93,1.06) rotate(8deg)}
+  90%{transform:scale(1.08,.9)}
+  100%{transform:none}
+}
+@keyframes float{to{translate:0 -9px;rotate:5deg}}
+@keyframes swing{from{rotate:-10deg}to{rotate:10deg}}
+.adventure{width:min(450px,96vw);max-height:96dvh;padding:20px}
+.adventure h2{font-size:21px;margin-bottom:12px}
+.adventure h3,.task{display:flex;justify-content:space-between;align-items:center}
+.adventure h3{font-size:16px;margin:18px 0 0}
+.task,#content #timer,#hint{font-size:13px}
+.task{margin-top:7px}
+.choices,.evo{display:flex;gap:8px}
+#content .choices button,#content #claim{padding:9px 4px;font-size:14px;margin-top:10px}
+#content #claim:enabled{background:#6745a8}
+.evo>div{flex:1;display:grid;justify-items:center;gap:4px;background:#191630;border-radius:12px;padding:6px;font-size:13px;border:2px solid transparent}
+.evo .current{border-color:#bca4ff}
+#content .evo canvas{width:65px}
+.evo small{font-size:11px}
+@media(max-width:650px){
+  #hub{padding:0 6px}
+  #hub span{display:none}
+  #treasure{left:17%}
+  main{border-radius:10px}
+  header{font-size:12px;padding:0 10px;gap:7px}
+  section{aspect-ratio:1.2;overflow:hidden}
+  #world{width:auto;left:50%;transform:translateX(-50%)}
+  #pet{width:34%;left:33%}
+  #profile{padding:7px;min-width:120px;gap:6px}
+  #profile b{font-size:16px}
+  #outside{bottom:2%;font-size:12px;padding:5px}
+  footer{padding:16px 9px 20px}
+  #stats{flex-direction:column;gap:12px}
+  #stats>div{grid-template-columns:auto 95px 1fr 40px;font-size:14px}
+  #stats span{grid-column:4;grid-row:1}
+  .meter{grid-column:3;grid-row:1}
+  nav{gap:4px}
+  nav button{font-size:clamp(9px,2.7vw,14px);padding:0;height:70px}
+  nav i canvas{width:23px}
+}
